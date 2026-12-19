@@ -47,7 +47,12 @@
     .text-glow { text-shadow: 0 4px 24px rgba(0,0,0,.48); }
     .hero-frame {
       isolation: isolate;
-      min-height: 640px;
+      min-height: 100vh;
+      min-height: 100svh;
+      height: 100vh;
+      height: 100svh;
+      width: 100%;
+      border-radius: 0;
       background: #26392b;
     }
     .hero-video {
@@ -134,9 +139,9 @@
   </style>
 </head>
 
-<body class="min-h-screen flex items-center justify-center bg-white p-3 sm:p-5 md:p-8 antialiased">
-  <main id="home" class="w-full flex justify-center">
-    <section class="hero-frame relative flex w-full max-w-7xl flex-col justify-between overflow-hidden rounded-2xl border border-black/10 shadow-2xl md:rounded-3xl h-[640px] sm:h-[700px] md:h-[740px] lg:h-[780px]" aria-label="VERDE — Designed by Nature">
+<body class="min-h-screen w-full bg-white p-0 antialiased">
+  <main id="home" class="min-h-screen w-full">
+    <section class="hero-frame relative flex min-h-screen w-full flex-col justify-between overflow-hidden rounded-none border-0 shadow-none" aria-label="VERDE — Designed by Nature">
       <!-- Ambient video background -->
       <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <video id="bg-video" class="hero-video h-full w-full object-cover" autoplay loop muted playsinline preload="metadata" tabindex="-1">
