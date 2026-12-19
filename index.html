@@ -123,6 +123,29 @@
       outline: 2px solid #fff;
       outline-offset: 4px;
     }
+
+    .wonder-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 6rem);
+      padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 7vw, 7rem);
+      background: #f5f5ef;
+      color: #1b3022;
+    }
+    .wonder-image-wrap { position: relative; min-height: 320px; height: min(62vw, 620px); overflow: hidden; background: #dce5d9; }
+    .wonder-image { display: block; width: 100%; height: 100%; min-height: 320px; object-fit: cover; object-position: center; }
+    .wonder-copy { max-width: 520px; padding: 1rem 0; }
+    .wonder-kicker { margin-bottom: 1.25rem; color: #66806a; font-size: 10px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; }
+    .wonder-heading { margin: 0; color: #1b3022; font-family: "Cormorant Garamond", serif; font-size: clamp(3rem, 6vw, 5.8rem); font-weight: 500; line-height: .95; letter-spacing: -.025em; }
+    .wonder-description { max-width: 390px; margin-top: 1.5rem; color: #667166; font-size: clamp(.95rem, 1.2vw, 1.1rem); line-height: 1.9; }
+    @media (max-width: 760px) {
+      .wonder-section { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.25rem; }
+      .wonder-image-wrap { height: 78vw; min-height: 260px; max-height: 440px; }
+      .wonder-image { min-height: 260px; }
+      .wonder-copy { padding: 0 .25rem 1rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         scroll-behavior: auto !important;
@@ -240,6 +263,23 @@
           <span class="text-black/40" aria-hidden="true">•</span>
           <span class="transition-colors hover:text-emerald-700">Responsible</span>
         </div>
+      </div>
+    </section>
+
+    <section id="wonder" class="wonder-section" aria-labelledby="wonder-heading">
+      <div class="wonder-image-wrap">
+        <img
+          class="wonder-image"
+          src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85"
+          alt="Quiet mountain lake surrounded by forest and distant peaks"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <div class="wonder-copy">
+        <p class="wonder-kicker">The beauty of the unexpected</p>
+        <h2 id="wonder-heading" class="wonder-heading">Leave space<br>for wonder.</h2>
+        <p class="wonder-description">Sometimes the best part of a journey is the moment you didn't plan.</p>
       </div>
     </section>
   </main>
