@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17251b">
+  <meta name="description" content="VERDE — Sustainable solutions for tomorrow. Designed by nature.">
+  <title>VERDE — Designed by Nature</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif']
+          },
+          colors: {
+            verde: {
+              50: '#f4f8f4',
+              100: '#e3eee3',
+              500: '#4a7c59',
+              900: '#1b3022'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: #fff;
+      color: #fff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+    .font-editorial { font-family: "Cormorant Garamond", serif; }
+    .text-glow { text-shadow: 0 4px 24px rgba(0,0,0,.48); }
+    .hero-frame {
+      isolation: isolate;
+      min-height: 640px;
+      background: #26392b;
+    }
+    .hero-video {
+      transform: scale(1.025);
+      object-position: center;
+    }
+    .hero-shade {
+      background:
+        radial-gradient(ellipse at 52% 44%, transparent 18%, rgba(0,0,0,.18) 68%, rgba(0,0,0,.48) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.23) 44%, rgba(0,0,0,.78) 100%);
+    }
+    .glass-btn {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.34);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: background .3s ease, border-color .3s ease, transform .3s ease;
+    }
+    .glass-btn:hover {
+      background: rgba(255,255,255,.24);
+      border-color: rgba(255,255,255,.68);
+      transform: scale(1.06);
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+    #mobile-menu {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-12px);
+      transition: opacity .35s ease, transform .35s cubic-bezier(.16,1,.3,1), visibility .35s;
+    }
+    #mobile-menu.is-open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #video-modal {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s ease, visibility .4s ease;
+    }
+    #video-modal.is-open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel { transform: translateY(12px) scale(.985); transition: transform .4s ease; }
+    #video-modal.is-open .modal-panel { transform: translateY(0) scale(1); }
+    .cutout-tab { border-top-left-radius: 24px; }
+    .cutout-fillet { position: absolute; width: 24px; height: 24px; left: -24px; bottom: 0; }
+    .focus-ring:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 4px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    @media (max-width: 420px) {
+      .cutout-tab { gap: 8px; padding: 13px 14px; }
+      .cutout-copy { gap: 5px; font-size: 8px; letter-spacing: .12em; }
+      .cutout-icon { width: 15px; height: 15px; }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-white p-3 sm:p-5 md:p-8 antialiased">
+  <main id="home" class="w-full flex justify-center">
+    <section class="hero-frame relative flex w-full max-w-7xl flex-col justify-between overflow-hidden rounded-2xl border border-black/10 shadow-2xl md:rounded-3xl h-[640px] sm:h-[700px] md:h-[740px] lg:h-[780px]" aria-label="VERDE — Designed by Nature">
+      <!-- Ambient video background -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <video id="bg-video" class="hero-video h-full w-full object-cover" autoplay loop muted playsinline preload="metadata" tabindex="-1">
+          <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/nature-sunset.mp4" type="video/mp4">
+        </video>
+        <div class="hero-shade absolute inset-0"></div>
+      </div>
+
+      <!-- Header -->
+      <header class="relative z-30 flex w-full items-center justify-between px-6 pb-4 pt-6 sm:px-10 sm:pt-8 lg:px-14">
+        <a href="#home" class="focus-ring group flex items-center gap-2.5 text-white transition-opacity hover:opacity-85" aria-label="VERDE home">
+          <svg class="h-6 w-6 transition-transform duration-500 group-hover:rotate-12 sm:h-7 sm:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22V12"></path>
+            <path d="M12 12C12 7.58172 8.41828 4 4 4C4 8.41828 7.58172 12 12 12Z"></path>
+            <path d="M12 15C12 11.134 15.134 8 19 8C19 11.866 15.866 15 12 15Z"></path>
+          </svg>
+          <span class="text-xl font-normal tracking-[0.25em] sm:text-2xl">VERDE</span>
+        </a>
+
+        <nav class="hidden items-center space-x-8 text-[12px] font-semibold uppercase tracking-[0.2em] text-white/90 lg:flex" aria-label="Main navigation">
+          <a href="#home" class="nav-link focus-ring relative py-1" aria-current="page">Home</a>
+          <a href="#about" class="nav-link focus-ring relative py-1">About</a>
+          <a href="#services" class="nav-link focus-ring relative py-1">Services</a>
+          <a href="#projects" class="nav-link focus-ring relative py-1">Projects</a>
+          <a href="#contact" class="nav-link focus-ring relative py-1">Contact</a>
+        </nav>
+
+        <div class="hidden items-center lg:flex">
+          <a href="#contact" class="focus-ring rounded-full border border-white/80 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-white hover:text-black active:scale-95">Let's connect</a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" class="focus-ring rounded-lg p-2 text-white lg:hidden" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false">
+          <svg id="hamburger-icon" class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="close-icon" class="hidden h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Mobile navigation drawer -->
+      <div id="mobile-menu" class="absolute inset-0 z-40 flex flex-col justify-between bg-black/95 p-8 pt-24 backdrop-blur-2xl lg:hidden" aria-hidden="true">
+        <nav class="flex flex-col space-y-5 text-center" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link font-editorial text-3xl tracking-widest text-white transition-colors hover:text-emerald-300">Home</a>
+          <a href="#about" class="mobile-nav-link font-editorial text-3xl tracking-widest text-white/80 transition-colors hover:text-emerald-300">About</a>
+          <a href="#services" class="mobile-nav-link font-editorial text-3xl tracking-widest text-white/80 transition-colors hover:text-emerald-300">Services</a>
+          <a href="#projects" class="mobile-nav-link font-editorial text-3xl tracking-widest text-white/80 transition-colors hover:text-emerald-300">Projects</a>
+          <a href="#contact" class="mobile-nav-link font-editorial text-3xl tracking-widest text-white/80 transition-colors hover:text-emerald-300">Contact</a>
+        </nav>
+        <div class="flex flex-col items-center space-y-5 border-t border-white/10 pt-5">
+          <a href="#contact" class="mobile-nav-link w-full rounded-full border border-white/80 py-3 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white transition-all hover:bg-white hover:text-black">Let's connect</a>
+          <span class="text-[9px] uppercase tracking-[0.28em] text-white/40">Sustainable by design</span>
+        </div>
+      </div>
+
+      <!-- Hero copy -->
+      <div class="relative z-10 my-auto w-full px-6 pb-20 sm:px-10 sm:pb-24 lg:px-14">
+        <div class="max-w-3xl">
+          <p class="mb-4 text-[10px] font-semibold uppercase tracking-[0.32em] text-white/75 sm:text-xs">A more thoughtful way forward</p>
+          <h1 class="font-editorial text-5xl font-bold leading-[0.95] tracking-[-0.01em] text-white text-glow sm:text-6xl md:text-7xl lg:text-[95px]">
+            Designed<br>by Nature.
+          </h1>
+          <p class="mt-4 max-w-sm text-base font-medium leading-relaxed text-white/90 text-glow sm:mt-6 sm:max-w-md md:text-lg">
+            Sustainable solutions for tomorrow.
+          </p>
+          <div class="mt-7 flex items-center gap-4 sm:mt-9 sm:gap-5">
+            <a href="#about" class="focus-ring inline-flex items-center justify-center rounded-md bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-black shadow-xl transition-all duration-300 hover:scale-105 hover:bg-white/90 hover:shadow-2xl hover:shadow-white/20 active:scale-95 sm:px-8 sm:py-4 sm:text-sm">
+              Discover more
+            </a>
+            <button id="play-video-btn" type="button" aria-label="Play featured nature video" aria-haspopup="dialog" class="glass-btn focus-ring group relative flex h-11 w-11 items-center justify-center rounded-full text-white sm:h-13 sm:w-13">
+              <svg class="h-5 w-5 translate-x-0.5 fill-current text-white transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" aria-hidden="true">
+                <polygon points="5,3 19,12 5,21"></polygon>
+              </svg>
+              <span class="pointer-events-none absolute inset-0 rounded-full border border-white/40 opacity-20 motion-safe:animate-ping" aria-hidden="true"></span>
+            </button>
+            <span class="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/75 sm:text-[10px]">Watch the film</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-right white cutout tab -->
+      <div class="cutout-tab absolute bottom-0 right-0 z-30 flex items-center gap-3 bg-white px-6 py-4 text-black shadow-2xl sm:px-10 sm:py-5">
+        <svg class="cutout-fillet pointer-events-none text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M0,24 A24,24 0 0,0 24,0 L24,24 Z" fill="currentColor"></path>
+        </svg>
+        <svg class="cutout-icon h-4 w-4 shrink-0 text-black sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22V12"></path>
+          <path d="M12 12C12 7.58172 8.41828 4 4 4C4 8.41828 7.58172 12 12 12Z"></path>
+          <path d="M12 15C12 11.134 15.134 8 19 8C19 11.866 15.866 15 12 15Z"></path>
+        </svg>
+        <div class="cutout-copy flex items-center gap-2 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.2em] sm:gap-3 sm:text-xs">
+          <span class="transition-colors hover:text-emerald-700">Sustainable</span>
+          <span class="text-black/40" aria-hidden="true">•</span>
+          <span class="transition-colors hover:text-emerald-700">Innovative</span>
+          <span class="text-black/40" aria-hidden="true">•</span>
+          <span class="transition-colors hover:text-emerald-700">Responsible</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible video modal -->
+  <div id="video-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-10" role="dialog" aria-modal="true" aria-label="VERDE featured nature film" aria-hidden="true">
+    <div class="modal-panel relative aspect-video w-full max-w-5xl overflow-hidden rounded-xl border border-white/20 bg-black shadow-2xl sm:rounded-2xl">
+      <button id="close-modal-btn" type="button" aria-label="Close video" class="focus-ring absolute right-3 top-3 z-10 rounded-full bg-black/65 p-3 text-white transition-all hover:bg-white hover:text-black sm:right-4 sm:top-4">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <video id="modal-video" class="h-full w-full object-contain" controls playsinline preload="none">
+        <source src="https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/nature-sunset.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const menuButton = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const hamburgerIcon = document.getElementById('hamburger-icon');
+      const closeIcon = document.getElementById('close-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      const modal = document.getElementById('video-modal');
+      const modalPanel = modal.querySelector('.modal-panel');
+      const playButton = document.getElementById('play-video-btn');
+      const closeButton = document.getElementById('close-modal-btn');
+      const modalVideo = document.getElementById('modal-video');
+      let menuOpen = false;
+      let lastFocusedElement = null;
+
+      function setMenu(open) {
+        menuOpen = open;
+        mobileMenu.classList.toggle('is-open', open);
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        hamburgerIcon.classList.toggle('hidden', open);
+        closeIcon.classList.toggle('hidden', !open);
+        if (open) {
+          closeButton.setAttribute('tabindex', '-1');
+          mobileMenu.querySelector('a')?.focus();
+        } else {
+          menuButton.focus();
+        }
+      }
+
+      menuButton.addEventListener('click', () => setMenu(!menuOpen));
+      mobileLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+      function openModal() {
+        lastFocusedElement = document.activeElement;
+        if (menuOpen) setMenu(false);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+        const playAttempt = modalVideo.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+      }
+
+      function closeModal() {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        modalVideo.pause();
+        modalVideo.currentTime = 0;
+        document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') lastFocusedElement.focus();
+      }
+
+      playButton.addEventListener('click', openModal);
+      closeButton.addEventListener('click', closeModal);
+      modal.addEventListener('click', event => {
+        if (event.target === modal) closeModal();
+      });
+      modalPanel.addEventListener('click', event => event.stopPropagation());
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          if (modal.classList.contains('is-open')) closeModal();
+          else if (menuOpen) setMenu(false);
+        }
+        if (event.key === 'Tab' && modal.classList.contains('is-open')) {
+          const focusable = [closeButton, modalVideo].filter(el => !el.hasAttribute('disabled'));
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // Keep the drawer state consistent if the viewport crosses the desktop breakpoint.
+      const desktopQuery = window.matchMedia('(min-width: 1024px)');
+      desktopQuery.addEventListener?.('change', event => {
+        if (event.matches && menuOpen) setMenu(false);
+      });
+    })();
+  </script>
+</body>
+</html>
